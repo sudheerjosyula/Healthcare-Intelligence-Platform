@@ -1,23 +1,26 @@
 from fastapi import FastAPI
 
-app = FastAPI(
-    title="Healthcare Intelligence Platform",
-    description="Enterprise AI Platform for Clinical Data Engineering",
-    version="1.0.0",
-)
+from app.core.settings import settings
 
+app = FastAPI(
+    title=settings.app_name,
+    description="Enterprise AI Platform for Clinical Data Engineering",
+    version=settings.app_version,
+)
 
 @app.get("/")
 def root():
     return {
-        "application": "Healthcare Intelligence Platform",
-        "version": "1.0.0",
+        "application": settings.app_name,
+        "version": settings.app_version,
+        "environment": settings.app_env,
+        "debug": settings.app_debug,
         "status": "Running",
     }
-
 
 @app.get("/health")
 def health():
     return {
-        "status": "Healthy"
+        "status": "Healthy",
+        "environment": settings.app_env,
     }
